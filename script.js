@@ -35,6 +35,14 @@ function handleCellClick(event) {
     cell.textContent = currentPlayer;
     cell.classList.add(currentPlayer.toLowerCase());
 
+    const winningCombination = getWinningCombination();
+
+    if (winningCombination) {
+        statusText.textContent = `Player ${currentPlayer} wins!`;
+        gameActive = false;
+        return;
+    }
+
     currentPlayer = currentPlayer === "X" ? "O" : "X";
 
     statusText.textContent = `Player ${currentPlayer}'s turn`;
