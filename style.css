@@ -44,3 +44,41 @@ p {
     font-weight: bold;
     margin: 24px 0;
 }
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.cell {
+    aspect-ratio: 1;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    font-size: 48px;
+    font-weight: bold;
+    color: var(--text);
+    cursor: pointer;
+}
+
+.cell.x {
+    color: var(--player-x);
+}
+
+.cell.o {
+    color: var(--player-o);
+}
+
+#restart {
+    width: 100%;
+    padding: 14px;
+    background: var(--player-x);
+    color: var(--background);
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
