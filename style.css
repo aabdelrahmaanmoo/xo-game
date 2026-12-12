@@ -125,3 +125,59 @@ button:focus-visible {
     border-color: #4ade80;
     box-shadow: 0 0 16px #4ade8033;
 }
+
+.scoreboard {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.score-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 8px;
+}
+
+.score-card span {
+    display: block;
+    font-size: 12px;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.score-card strong {
+    display: block;
+    font-size: 28px;
+    margin-top: 8px;
+}
+
+#score-x {
+    color: var(--player-x);
+}
+
+#score-o {
+    color: var(--player-o);
+}
+
+#score-draw {
+    color: var(--muted);
+}
+
+#reset-score {
+    width: 100%;
+    margin-top: 12px;
+    padding: 14px;
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+#reset-score:hover {
+    background: var(--surface);
+}
