@@ -26,3 +26,18 @@ function handleCellClick(event) {
 cells.forEach(cell => {
     cell.addEventListener("click", handleCellClick);
 });
+
+function restartGame() {
+    board = Array(9).fill("");
+    currentPlayer = "X";
+    gameActive = true;
+
+    cells.forEach(cell => {
+        cell.textContent = "";
+        cell.classList.remove("x", "o");
+    });
+
+    statusText.textContent = "Player X's turn";
+}
+
+restartButton.addEventListener("click", restartGame);
