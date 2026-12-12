@@ -1,0 +1,121 @@
+:root {
+    --background: #14171c;
+    --surface: #22262e;
+    --border: #363b45;
+    --text: #f4f4f5;
+    --muted: #a1a1aa;
+    --player-x: #a78bfa;
+    --player-o: #facc15;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+}
+
+.game {
+    text-align: center;
+    width: 100%;
+    max-width: 400px;
+    padding: 24px;
+}
+
+h1 {
+    font-size: 36px;
+    margin-bottom: 8px;
+}
+
+p {
+    color: var(--muted);
+}
+
+#status {
+    color: var(--player-x);
+    font-weight: bold;
+    margin: 24px 0;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.cell {
+    aspect-ratio: 1;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    font-size: 48px;
+    font-weight: bold;
+    color: var(--text);
+    cursor: pointer;
+}
+
+.cell.x {
+    color: var(--player-x);
+}
+
+.cell.o {
+    color: var(--player-o);
+}
+
+#restart {
+    width: 100%;
+    padding: 14px;
+    background: var(--player-x);
+    color: var(--background);
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.cell,
+#restart {
+    transition: background 0.2s, transform 0.2s;
+}
+
+.cell:hover:empty {
+    background: #303642;
+    transform: translateY(-2px);
+}
+
+#restart:hover {
+    background: #c4b5fd;
+}
+
+button:focus-visible {
+    outline: 2px solid var(--player-x);
+    outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+    .game {
+        padding: 16px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    .board {
+        gap: 8px;
+    }
+
+    .cell {
+        font-size: 36px;
+    }
+}
