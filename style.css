@@ -82,3 +82,40 @@ p {
     font-weight: bold;
     cursor: pointer;
 }
+
+.cell,
+#restart {
+    transition: background 0.2s, transform 0.2s;
+}
+
+.cell:hover:empty {
+    background: #303642;
+    transform: translateY(-2px);
+}
+
+#restart:hover {
+    background: #c4b5fd;
+}
+
+button:focus-visible {
+    outline: 2px solid var(--player-x);
+    outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+    .game {
+        padding: 16px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    .board {
+        gap: 8px;
+    }
+
+    .cell {
+        font-size: 36px;
+    }
+}
