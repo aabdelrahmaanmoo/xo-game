@@ -5,3 +5,24 @@ const restartButton = document.getElementById("restart");
 let board = Array(9).fill("");
 let currentPlayer = "X";
 let gameActive = true;
+
+function handleCellClick(event) {
+    const cell = event.currentTarget;
+    const index = Number(cell.dataset.index);
+
+    if (board[index] !== "" || !gameActive) {
+        return;
+    }
+
+    board[index] = currentPlayer;
+    cell.textContent = currentPlayer;
+    cell.classList.add(currentPlayer.toLowerCase());
+
+    currentPlayer = currentPlayer === "X" ? "O" : "X";
+
+    statusText.textContent = `Player ${currentPlayer}'s turn`;
+}
+
+cells.forEach(cell => {
+    cell.addEventListener("click", handleCellClick);
+});
