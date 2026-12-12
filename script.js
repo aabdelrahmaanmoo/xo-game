@@ -98,3 +98,18 @@ function restartGame() {
 }
 
 restartButton.addEventListener("click", restartGame);
+
+const resetScoreButton = document.getElementById("reset-score");
+
+function resetScores() {
+    scores = {
+        X: 0,
+        O: 0,
+        draw: 0
+    };
+
+    updateScoreboard();
+    restartGame();
+}
+
+resetScoreButton.addEventListener("click", resetScores);
