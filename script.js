@@ -23,6 +23,7 @@ function getWinningCombination() {
     );
 }
 
+
 function handleCellClick(event) {
     const cell = event.currentTarget;
     const index = Number(cell.dataset.index);
@@ -39,6 +40,17 @@ function handleCellClick(event) {
 
     if (winningCombination) {
         statusText.textContent = `Player ${currentPlayer} wins!`;
+        gameActive = false;
+
+        winningCombination.forEach(index => {
+            cells[index].classList.add("winner");
+        });
+
+        return;
+    }
+
+    if (board.every(cell => cell !== "")) {
+        statusText.textContent = "It's a draw!";
         gameActive = false;
         return;
     }
@@ -59,7 +71,7 @@ function restartGame() {
 
     cells.forEach(cell => {
         cell.textContent = "";
-        cell.classList.remove("x", "o");
+        cell.classList.remove("x", "o", "winner");
     });
 
     statusText.textContent = "Player X's turn";
