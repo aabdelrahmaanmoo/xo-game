@@ -12,6 +12,22 @@
     <main class="game">
         <h1>Tic Tac Toe</h1>
         <p>Local Multiplayer</p>
+        <div class="scoreboard">
+            <div class="score-card">
+                <span>Player X</span>
+                <strong id="score-x">0</strong>
+            </div>
+
+            <div class="score-card">
+                <span>Draws</span>
+                <strong id="score-draw">0</strong>
+            </div>
+
+            <div class="score-card">
+                <span>Player O</span>
+                <strong id="score-o">0</strong>
+            </div>
+        </div>
         <p id="status">Player X's turn</p>
         <div class="board" id="board">
             <button class="cell" data-index="0"></button>
